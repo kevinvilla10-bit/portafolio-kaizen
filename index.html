@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kaizen — Portafolio</title>
+<meta name="description" content="Hola, soy Kevin Villa. Como desarrollador y líder de comunidades, me especializo en construir soluciones digitales escalables. Mi experiencia abarca desde el desarrollo de herramientas automatizadas con JavaScript y la gestión de infraestructura de hosting, hasta la creación de interfaces web. Transformo requerimientos técnicos en ecosistemas funcionales y comunidades activas." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{background:#0C0C0C;font-family:'Kanit',sans-serif;margin:0;padding:0;color:#D7E2EA;overflow-x:clip}
+  html{scroll-behavior:smooth}
+  img{content-visibility:auto}
+  .hero-heading{background:linear-gradient(180deg,#646973 0%,#BBCCD7 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.25,.1,.25,1),transform .8s cubic-bezier(.25,.1,.25,1)}
+  .reveal.in{opacity:1;transform:none}
+  .nav-link{position:relative;color:#D7E2EA;opacity:.7;transition:opacity .2s}
+  .nav-link:hover,.nav-link.active{opacity:1}
+  .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#D7E2EA;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .nav-link.active::after{transform:scaleX(1)}
+  .btn-grad{background:linear-gradient(123deg,#18011F 7%,#B600A8 37%,#7621B0 72%,#BE4C00 100%);box-shadow:0 4px 4px rgba(181,1,167,.25),4px 4px 12px #7721B1 inset;outline:2px solid #fff;outline-offset:-3px;color:#fff}
+  .marquee-row{display:flex;gap:.75rem;will-change:transform}
+  .marquee-row img{width:420px;height:270px;border-radius:1rem;object-fit:cover;flex-shrink:0}
+  .field{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(215,226,234,.3);color:#D7E2EA;padding:.75rem .25rem;outline:none;transition:border-color .2s;font-family:inherit;font-size:1rem}
+  .field:focus{border-color:#D7E2EA}
+  .field::placeholder{color:rgba(215,226,234,.4)}
+  .err{color:#ff6b6b;font-size:.75rem;margin-top:.5rem}
+</style>
+</head>
+<body>
+<main>
+
+<!-- HERO -->
+<section class="h-screen flex flex-col relative" style="overflow-x:clip">
+  <nav class="flex justify-between px-6 md:px-10 pt-6 md:pt-8 relative z-20 reveal">
+    <a data-nav="about" href="#about" class="nav-link font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem]">About</a>
+    <a data-nav="price" href="#price" class="nav-link font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem]">Price</a>
+    <a data-nav="projects" href="#projects" class="nav-link font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem]">Projects</a>
+    <a data-nav="contact" href="#contact" class="nav-link font-medium uppercase tracking-wider text-sm md:text-lg lg:text-[1.4rem]">Contact</a>
+  </nav>
+  <div class="overflow-hidden mt-6 sm:mt-4 md:-mt-5 relative z-0">
+    <h1 class="reveal hero-heading font-black uppercase tracking-tight leading-none whitespace-nowrap w-full text-center text-[14vw] sm:text-[15vw] md:text-[16vw] lg:text-[17.5vw]">Hi, i&apos;m Kaizen</h1>
+  </div>
+  <div id="magnet" class="absolute left-1/2 -translate-x-1/2 z-10 w-[280px] sm:w-[360px] md:w-[440px] lg:w-[520px] top-1/2 -translate-y-1/2 sm:top-auto sm:translate-y-0 sm:bottom-0" style="transition:transform .6s ease-in-out;will-change:transform">
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png" alt="Jack portrait" class="w-full h-auto" />
+  </div>
+  <div class="mt-auto flex justify-between items-end px-6 md:px-10 pb-7 sm:pb-8 md:pb-10 relative z-20">
+    <p class="reveal font-light uppercase tracking-wide leading-snug max-w-[160px] sm:max-w-[220px] md:max-w-[260px]" style="font-size:clamp(.75rem,1.4vw,1.5rem)">Disfruto dando vida a proyectos interactivos y gestionando el motor que los hace funcionar</p>
+    <a href="#contact" class="reveal"><button class="btn-grad rounded-full font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base">Contact Me</button></a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section id="marquee" class="pt-24 sm:pt-32 md:pt-40 pb-10 overflow-hidden">
+  <div class="flex flex-col gap-3">
+    <div id="row1" class="marquee-row"></div>
+    <div id="row2" class="marquee-row"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="relative min-h-screen flex flex-col items-center justify-center px-5 sm:px-8 md:px-10 py-20 overflow-hidden">
+  <img class="reveal absolute top-[4%] left-[1%] sm:left-[2%] md:left-[4%] w-[120px] sm:w-[160px] md:w-[210px]" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png" alt="" />
+  <img class="reveal absolute bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%] w-[100px] sm:w-[140px] md:w-[180px]" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png" alt="" />
+  <img class="reveal absolute top-[4%] right-[1%] sm:right-[2%] md:right-[4%] w-[120px] sm:w-[160px] md:w-[210px]" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png" alt="" />
+  <img class="reveal absolute bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%] w-[130px] sm:w-[170px] md:w-[220px]" src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png" alt="" />
+  <div class="flex flex-col items-center gap-10 sm:gap-14 md:gap-16 relative z-10">
+    <h2 class="reveal hero-heading font-black uppercase leading-none tracking-tight text-center" style="font-size:clamp(3rem,12vw,160px)">About me</h2>
+    <p class="reveal font-medium text-center leading-relaxed max-w-[560px]" style="color:#D7E2EA;font-size:clamp(1rem,2vw,1.35rem)">Con más de cinco años de experiencia en diseño, me especializo en branding, diseño web, Community Manager, programacion,y experiencia de usuario. Disfruto trabajando con empresas que buscan destacar y proyectar su mejor imagen. ¡Construyamos algo increíble juntos!!</p>
+  </div>
+  <div class="mt-16 sm:mt-20 md:mt-24 relative z-10 reveal">
+    <button class="btn-grad rounded-full font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base">Contact Me</button>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32" style="background:#fff">
+  <h2 class="reveal font-black uppercase text-center mb-16 sm:mb-20 md:mb-28" style="color:#0C0C0C;font-size:clamp(3rem,12vw,160px);line-height:1">Services</h2>
+  <div id="services-list" class="max-w-5xl mx-auto"></div>
+</section>
+
+<!-- PRICE -->
+<section id="price" class="px-5 sm:px-8 md:px-10 py-20 sm:py-24 md:py-32 rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px] -mt-10 sm:-mt-12 md:-mt-14 relative z-10" style="background:#0C0C0C">
+  <h2 class="reveal hero-heading font-black uppercase tracking-tight text-center leading-none" style="font-size:clamp(3rem,12vw,160px)">Price</h2>
+  <div id="tiers" class="mt-16 sm:mt-20 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto"></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="relative z-10 px-5 sm:px-8 md:px-10 pt-10 sm:pt-12 md:pt-16 pb-40" style="background:#0C0C0C">
+  <h2 class="reveal hero-heading font-black uppercase text-center tracking-tight" style="font-size:clamp(3rem,12vw,160px);line-height:1">Project</h2>
+  <div id="projects-list" class="mt-20"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="px-5 sm:px-8 md:px-10 py-24 sm:py-32 md:py-40" style="background:#0C0C0C">
+  <div class="max-w-3xl mx-auto">
+    <h2 class="reveal hero-heading font-black uppercase tracking-tight text-center leading-none" style="font-size:clamp(3rem,12vw,160px)">Contact</h2>
+    <p class="reveal mt-6 text-center font-light max-w-xl mx-auto" style="color:rgba(215,226,234,.7);font-size:clamp(.95rem,1.4vw,1.15rem)">Cuéntame sobre tu proyecto y I&apos;l Te responderé en 24 horas o contactame por discord como: rodriguez_101101.</p>
+    <form id="contact-form" novalidate class="reveal mt-12 md:mt-16 flex flex-col gap-8">
+      <div>
+        <label class="text-xs uppercase tracking-widest" style="color:rgba(215,226,234,.6)">Name</label>
+        <input class="field" name="name" type="text" maxlength="100" placeholder="Your name" />
+        <p class="err hidden" data-err="name"></p>
+      </div>
+      <div>
+        <label class="text-xs uppercase tracking-widest" style="color:rgba(215,226,234,.6)">Email</label>
+        <input class="field" name="email" type="email" maxlength="255" placeholder="you@email.com" />
+        <p class="err hidden" data-err="email"></p>
+      </div>
+      <div>
+        <label class="text-xs uppercase tracking-widest" style="color:rgba(215,226,234,.6)">Message</label>
+        <textarea class="field resize-none" name="message" maxlength="1000" rows="5" placeholder="Tell me about your project..."></textarea>
+        <p class="err hidden" data-err="message"></p>
+      </div>
+      <div class="flex flex-col items-center gap-4 mt-4">
+        <button type="submit" class="btn-grad rounded-full font-medium uppercase tracking-widest px-10 py-4 md:px-14 md:py-5 text-sm md:text-base">Send Message</button>
+        <p id="form-success" class="hidden text-sm">Thanks — I&apos;ll be in touch shortly.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<script>
+// ----- Data -----
+const MARQUEE = [
+"hero-space-voyage-preview-eECLH3Yc","hero-codenest-preview-Cgppc2qV","hero-vex-ventures-preview-BczMFIiw","hero-stellar-ai-v2-preview-DjvxjG3C","hero-asme-preview-B_nGDnTP","hero-transform-data-preview-Cx5OU29N","hero-vitara-preview-Cjz2QYyU","hero-terra-preview-BFjrCr7T","hero-skyelite-preview-DHaZIgUv","hero-aethera-preview-DknSlcTa","hero-designpro-preview-D8c5_een","hero-stellar-ai-preview-D3HL6bw1","hero-xportfolio-preview-D4A8maiC","hero-orbit-web3-preview-BXt4OttD","hero-nexora-preview-cx5HmUgo","hero-evr-ventures-preview-DZxeVFEX","hero-planet-orbit-preview-DWAP8Z1P","hero-new-era-preview-CocuDUm9","hero-wealth-preview-B70idl_u","hero-luminex-preview-CxOP7ce6","hero-celestia-preview-0yO3jXO8"
+].map(s=>`https://motionsites.ai/assets/${s}.gif`);
+
+const SERVICES=[
+{n:"01",name:"3D Animacion",desc:"Creación de objetos, personajes o entornos detallados, adaptados a las necesidades específicas del cliente, ideales para juegos, productos y visualizaciones.."},
+{n:"02",name:"Programacion",desc:"Especializado en lenguajes fe programacion como Pawno/JavaScript/Phyton/C++/PSEint/Pseucode/Mysql y estructuras como Html/Css."},
+{n:"03",name:"Manager/Marketing",desc:"Me especializo en estrategias de marketing para impulsar tu proyecto, tambien como Dsicord manager, destaco en la organizacion y creacion de bots de discord para darles un estilo profesional."},
+{n:"04",name:"Branding",desc:"Creación de identidades visuales coherentes —desde logotipos hasta sistemas de marca completos— que comuniquen una presencia clara y memorable."},
+{n:"05",name:"Web Design",desc:"Diseñamos sitios web limpios, modernos y orientados a la conversión, prestando atención al diseño, la tipografía y la experiencia del usuari."},
+];
+
+const TIERS=[
+{name:"Starter",price:"$10",desc:"Perfecto para proyectos pequeños y entregas rápidas.",features:["1 Organizacion y estrategia Marketing","2 Creacion de Bot basico (discord)","1 One pagina web basica","3-Sistemas de programacion basicos"],featured:false},
+{name:"Studio",price:"$25",desc:"Ideal para marcas que buscan destacar.",features:["Animacion 3D Basica/Avanzada","Trabajo en la marca del proyecto","Web/Bot discord Avanzado y completo","Programacion avanzada en sistemas/apps","Priorizacion de clientes"],featured:true},
+{name:"Signature",price:"Custom",desc:"Sistemas visuales de extremo a extremo y en curso.",features:["Trabajo en Infraestructura del proyecto","Web + Decision del cliente","Trabajos de programacion y organizacion","Trabajar en la marca del proyecto a fondo"],featured:false},
+];
+
+const PROJECTS=[
+{n:"01",name:"Web | Virtuax Studio",category:"Client",col1:["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85","https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85"],col2:"https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85"},
+{n:"02",name:"Web | Aura Brand",category:"Personal",col1:["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85","https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85"],col2:"https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85"},
+{n:"03",name:"Web | Solaris Digital",category:"Client",col1:["https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85","https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85"],col2:"https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85"},
+];
+
+// ----- Render lists -----
+const row1=document.getElementById("row1"),row2=document.getElementById("row2");
+const tile=src=>{const i=document.createElement("img");i.src=src;i.loading="lazy";i.decoding="async";i.alt="";return i};
+const r1=MARQUEE.slice(0,11),r2=MARQUEE.slice(11);
+[...r1,...r1,...r1].forEach(s=>row1.appendChild(tile(s)));
+[...r2,...r2,...r2].forEach(s=>row2.appendChild(tile(s)));
+
+const slist=document.getElementById("services-list");
+SERVICES.forEach((s,i)=>{
+  const row=document.createElement("div");
+  row.className="reveal flex items-start gap-6 md:gap-10 py-8 sm:py-10 md:py-12";
+  row.style.borderTop=i===0?"1px solid rgba(12,12,12,.15)":"";
+  row.style.borderBottom="1px solid rgba(12,12,12,.15)";
+  row.innerHTML=`<div class="font-black shrink-0" style="color:#0C0C0C;font-size:clamp(3rem,10vw,140px);line-height:1">${s.n}</div>
+  <div class="flex flex-col gap-3 md:gap-4 pt-2 md:pt-4">
+    <div class="font-medium uppercase" style="color:#0C0C0C;font-size:clamp(1rem,2.2vw,2.1rem);line-height:1.1">${s.name}</div>
+    <div class="font-light leading-relaxed max-w-2xl" style="color:#0C0C0C;opacity:.6;font-size:clamp(.85rem,1.6vw,1.25rem)">${s.desc}</div>
+  </div>`;
+  slist.appendChild(row);
+});
+
+const tiers=document.getElementById("tiers");
+TIERS.forEach(t=>{
+  const c=document.createElement("div");
+  c.className="reveal h-full rounded-[32px] md:rounded-[40px] p-6 sm:p-8 md:p-10 border-2 flex flex-col gap-6";
+  c.style.borderColor=t.featured?"#B600A8":"rgba(215,226,234,.3)";
+  c.style.background=t.featured?"linear-gradient(160deg,rgba(182,0,168,.15) 0%,#0C0C0C 60%)":"#0C0C0C";
+  const check='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B600A8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  c.innerHTML=`<div class="flex items-center justify-between">
+    <h3 class="uppercase tracking-widest font-medium text-sm" style="color:#D7E2EA">${t.name}</h3>
+    ${t.featured?'<span class="text-[10px] uppercase tracking-widest text-white px-3 py-1 rounded-full" style="background:#B600A8">Popular</span>':''}
+  </div>
+  <div class="hero-heading font-black leading-none" style="font-size:clamp(2.5rem,5vw,4rem)">${t.price}</div>
+  <p class="font-light leading-relaxed text-sm md:text-base" style="color:rgba(215,226,234,.7)">${t.desc}</p>
+  <ul class="flex flex-col gap-3 mt-2">${t.features.map(f=>`<li class="flex items-start gap-3 text-sm md:text-base" style="color:#D7E2EA">${check}<span class="font-light">${f}</span></li>`).join("")}</ul>
+  <div class="mt-auto pt-4"><a href="#contact"><button class="btn-grad rounded-full font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 md:px-12 md:py-4 text-xs sm:text-sm md:text-base">Contact Me</button></a></div>`;
+  tiers.appendChild(c);
+});
+
+const plist=document.getElementById("projects-list");
+PROJECTS.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="reveal rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 p-4 sm:p-6 md:p-8 mb-6 md:mb-8";
+  card.style.borderColor="#D7E2EA";card.style.background="#0C0C0C";
+  card.innerHTML=`<div class="flex items-start justify-between gap-4 flex-wrap">
+    <div class="flex items-start gap-4 md:gap-6">
+      <div class="font-black hero-heading leading-none" style="font-size:clamp(3rem,10vw,140px)">${p.n}</div>
+      <div class="flex flex-col gap-2 pt-2 md:pt-4">
+        <div class="uppercase tracking-widest text-xs sm:text-sm" style="color:rgba(215,226,234,.6)">${p.category}</div>
+        <div class="font-medium uppercase leading-tight" style="color:#D7E2EA;font-size:clamp(1rem,2.2vw,2rem)">${p.name}</div>
+      </div>
+    </div>
+    <div class="mt-2 md:mt-4"><button class="rounded-full border-2 font-medium uppercase tracking-widest px-8 py-3 sm:px-10 sm:py-3.5 text-sm sm:text-base hover:bg-white/10 transition-colors" style="border-color:#D7E2EA;color:#D7E2EA;background:transparent">Live Project</button></div>
+  </div>
+  <div class="flex gap-3 md:gap-4 mt-6">
+    <div class="flex flex-col gap-3 md:gap-4" style="width:40%">
+      <img src="${p.col1[0]}" alt="" loading="lazy" class="w-full object-cover rounded-[40px] sm:rounded-[50px] md:rounded-[60px]" style="height:clamp(130px,16vw,230px)"/>
+      <img src="${p.col1[1]}" alt="" loading="lazy" class="w-full object-cover rounded-[40px] sm:rounded-[50px] md:rounded-[60px]" style="height:clamp(160px,22vw,340px)"/>
+    </div>
+    <div style="width:60%"><img src="${p.col2}" alt="" loading="lazy" class="w-full h-full object-cover rounded-[40px] sm:rounded-[50px] md:rounded-[60px]" style="min-height:clamp(290px,38vw,570px)"/></div>
+  </div>`;
+  plist.appendChild(card);
+});
+
+// ----- Reveal on scroll -----
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{rootMargin:"50px"});
+document.querySelectorAll(".reveal").forEach(el=>ro.observe(el));
+
+// ----- Navbar active highlight -----
+const navLinks=document.querySelectorAll(".nav-link");
+const sections=["about","price","projects","contact"].map(id=>document.getElementById(id));
+const nav=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    navLinks.forEach(l=>l.classList.toggle("active",l.dataset.nav===e.target.id));
+  }
+}),{rootMargin:"-40% 0px -55% 0px"});
+sections.forEach(s=>s&&nav.observe(s));
+
+// ----- Marquee parallax (rAF + visibility) -----
+const mq=document.getElementById("marquee");let mqIn=true,ticking=false;
+new IntersectionObserver(es=>es.forEach(e=>mqIn=e.isIntersecting),{rootMargin:"200px"}).observe(mq);
+function onScroll(){
+  if(!mqIn||ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const top=mq.getBoundingClientRect().top+window.scrollY;
+    const o=(window.scrollY-top+window.innerHeight)*.3;
+    row1.style.transform=`translateX(${o-200}px)`;
+    row2.style.transform=`translateX(${-(o-200)}px)`;
+    ticking=false;
+  });
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+// ----- Magnet -----
+const mag=document.getElementById("magnet");const padding=150,strength=3;
+window.addEventListener("mousemove",e=>{
+  const r=mag.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const dx=e.clientX-cx,dy=e.clientY-cy;
+  const within=Math.abs(dx)<r.width/2+padding&&Math.abs(dy)<r.height/2+padding;
+  if(within){mag.style.transition="transform .3s ease-out";mag.style.transform=`translate(-50%,0) translate3d(${dx/strength}px,${dy/strength}px,0)`}
+  else{mag.style.transition="transform .6s ease-in-out";mag.style.transform="translate(-50%,0)"}
+});
+
+// ----- Contact form validation -----
+const form=document.getElementById("contactame-Ahora");
+const showErr=(name,msg)=>{const p=form.querySelector(`[data-err="${name}"]`);p.textContent=msg||"";p.classList.toggle("hidden",!msg)};
+form.addEventListener("submit",e=>{
+  e.preventDefault();let ok=true;
+  const fd=new FormData(form);
+  const name=(fd.get("name")||"").toString().trim();
+  const email=(fd.get("email")||"").toString().trim();
+  const message=(fd.get("message")||"").toString().trim();
+  if(!name){showErr("name","Name is required");ok=false}else if(name.length>100){showErr("name","Max 100 characters");ok=false}else showErr("name","");
+  if(!email){showErr("email","Email is required");ok=false}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr("email","Invalid email");ok=false}else showErr("email","");
+  if(message.length<10){showErr("message","Tell me a bit more (10+ chars)");ok=false}else if(message.length>1000){showErr("message","Max 1000 characters");ok=false}else showErr("message","");
+  if(!ok)return;
+  form.reset();
+  const s=document.getElementById("form-success");s.classList.remove("hidden");
+  setTimeout(()=>s.classList.add("hidden"),4000);
+});
+</script>
+</body>
+</html>
